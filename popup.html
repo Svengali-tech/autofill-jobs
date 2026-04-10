@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoFill Jobs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      font-family: 'Courier New', monospace;
+      background: #0a0a0a;
+      color: #e8e8e8;
+      font-size: 12px;
+    }
+
+    .header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 7px; height: 7px; background: #c8ff00; border-radius: 50%; }
+
+    .logo-text { font-weight: 700; font-size: 13px; color: #fff; letter-spacing: 0.06em; }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .tab {
+      flex: 1; padding: 9px; text-align: center; cursor: pointer;
+      font-family: inherit; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; background: none; border: none;
+      color: #555; transition: all 0.1s;
+    }
+
+    .tab.active { background: #111; color: #c8ff00; border-bottom: 1px solid #c8ff00; }
+    .tab:hover:not(.active) { color: #888; }
+
+    .panel { display: none; padding: 16px; max-height: 480px; overflow-y: auto; }
+    .panel.active { display: block; }
+
+    .section-label {
+      font-size: 10px; color: #444; letter-spacing: 0.12em;
+      margin-bottom: 8px; margin-top: 14px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="url"], input[type="number"], input[type="password"], textarea {
+      width: 100%; background: #111; border: 1px solid #222;
+      color: #e8e8e8; font-family: inherit; font-size: 12px;
+      padding: 7px 9px; outline: none; transition: border 0.1s;
+      margin-bottom: 6px;
+    }
+    input:focus, textarea:focus { border-color: #444; }
+    textarea { resize: vertical; min-height: 60px; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .save-btn {
+      width: 100%; padding: 10px; background: #c8ff00; color: #000;
+      border: none; font-family: inherit; font-weight: 700; font-size: 12px;
+      letter-spacing: 0.06em; cursor: pointer; margin-top: 14px;
+      transition: background 0.1s;
+    }
+    .save-btn:hover { background: #d8ff30; }
+
+    .status {
+      text-align: center; font-size: 11px; margin-top: 8px;
+      height: 16px; color: #c8ff00;
+    }
+
+    .exp-block {
+      border: 1px solid #1a1a1a; padding: 10px; margin-bottom: 8px;
+    }
+
+    .add-btn {
+      background: none; border: 1px dashed #333; color: #555;
+      font-family: inherit; font-size: 11px; padding: 6px;
+      cursor: pointer; width: 100%; margin-bottom: 6px;
+      transition: all 0.1s;
+    }
+    .add-btn:hover { border-color: #555; color: #888; }
+
+    .remove-btn {
+      background: none; border: none; color: #444; cursor: pointer;
+      font-family: inherit; font-size: 10px; float: right;
+    }
+    .remove-btn:hover { color: #ff4444; }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: #222; }
+
+    .api-note {
+      font-size: 10px; color: #444; line-height: 1.5; margin-top: 6px;
+    }
+    .api-note a { color: #666; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="dot"></div>
+    <span class="logo-text">AUTOFILL JOBS</span>
+  </div>
+  <span style="font-size:10px;color:#333;">v1.1</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="profile">PROFILE</button>
+  <button class="tab" data-tab="experience">EXPERIENCE</button>
+  <button class="tab" data-tab="settings">SETTINGS</button>
+</div>
+
+<!-- PROFILE TAB -->
+<div class="panel active" id="tab-profile">
+  <div class="section-label">PERSONAL</div>
+  <div class="row">
+    <input type="text" id="firstName" placeholder="First Name" />
+    <input type="text" id="lastName" placeholder="Last Name" />
+  </div>
+  <input type="email" id="email" placeholder="Email" />
+  <input type="tel" id="phone" placeholder="Phone" />
+  <div class="row">
+    <input type="text" id="city" placeholder="City" />
+    <input type="text" id="state" placeholder="State" />
+  </div>
+  <div class="row">
+    <input type="text" id="zip" placeholder="Zip Code" />
+    <input type="text" id="country" placeholder="Country" />
+  </div>
+
+  <div class="section-label">LINKS</div>
+  <input type="url" id="linkedin" placeholder="LinkedIn URL" />
+  <input type="url" id="github" placeholder="GitHub URL" />
+  <input type="url" id="website" placeholder="Website / Portfolio" />
+
+  <div class="section-label">SUMMARY</div>
+  <textarea id="summary" placeholder="2-3 sentence professional summary..."></textarea>
+
+  <div class="section-label">SKILLS (comma-separated)</div>
+  <textarea id="skills" placeholder="React, TypeScript, Node.js, AWS..." style="min-height:40px;"></textarea>
+
+  <div class="section-label">EDUCATION</div>
+  <input type="text" id="degree" placeholder="Degree (e.g. B.S. Computer Science)" />
+  <input type="text" id="school" placeholder="School" />
+  <div class="row">
+    <input type="text" id="gradYear" placeholder="Grad Year" />
+    <input type="text" id="gpa" placeholder="GPA (optional)" />
+  </div>
+
+  <div class="section-label">SALARY</div>
+  <div class="row">
+    <input type="number" id="salaryMin" placeholder="Min ($)" />
+    <input type="number" id="salaryMax" placeholder="Max ($)" />
+  </div>
+
+  <div class="section-label">OTHER</div>
+  <input type="text" id="authorized" placeholder="US Work Authorization (Yes/No)" />
+  <input type="text" id="sponsorship" placeholder="Require Sponsorship (Yes/No)" />
+  <input type="text" id="noticePeriod" placeholder="Notice Period (e.g. 2 weeks)" />
+
+  <button class="save-btn" id="save-profile">SAVE PROFILE</button>
+  <div class="status" id="profile-status"></div>
+</div>
+
+<!-- EXPERIENCE TAB -->
+<div class="panel" id="tab-experience">
+  <div id="exp-list"></div>
+  <button class="add-btn" id="add-exp">+ Add Position</button>
+  <button class="save-btn" id="save-exp">SAVE EXPERIENCE</button>
+  <div class="status" id="exp-status"></div>
+</div>
+
+<!-- SETTINGS TAB -->
+<div class="panel" id="tab-settings">
+  <div class="section-label">ANTHROPIC API KEY</div>
+  <input type="password" id="apiKey" placeholder="sk-ant-..." />
+  <div class="api-note">
+    Get your key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.
+    Stored locally in your browser only — never shared.
+  </div>
+
+  <div class="section-label" style="margin-top:16px;">EEO / DEMOGRAPHIC (optional)</div>
+  <input type="text" id="veteran" placeholder="Veteran Status" />
+  <input type="text" id="disability" placeholder="Disability Status" />
+  <input type="text" id="gender" placeholder="Gender (for EEO forms)" />
+  <input type="text" id="ethnicity" placeholder="Ethnicity (for EEO forms)" />
+
+  <button class="save-btn" id="save-settings">SAVE SETTINGS</button>
+  <div class="status" id="settings-status"></div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

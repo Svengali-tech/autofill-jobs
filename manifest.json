@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "AutoFill Jobs",
+  "version": "1.1.0",
+  "description": "AI-powered job application autofill. One click fills every field.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "AutoFill Jobs",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://*.lever.co/*",
+        "https://*.myworkday.com/*",
+        "https://*.wd1.myworkday.com/*",
+        "https://*.wd3.myworkday.com/*",
+        "https://*.wd5.myworkday.com/*",
+        "https://*.icims.com/*",
+        "https://*.bamboohr.com/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.jobvite.com/*",
+        "https://*.smartrecruiters.com/*",
+        "https://*.taleo.net/*",
+        "https://*/*/careers/*",
+        "https://*/*/jobs/*",
+        "https://*/*/apply*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
